@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLASSWIZ - Advanced Scientific Calculator</title>
+  <!-- Google Fonts for premium modern typography and retro LCD monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Ambient Premium Background Canvas -->
+  <div class="calculator-app">
+    <!-- Main Calculator Chassis -->
+    <div class="calculator-chassis">
+      
+      <!-- Top Branding Panel -->
+      <div class="chassis-header" style="justify-content: center; width: 100%; text-align: center;">
+        <div class="branding" style="align-items: center;">
+          <span class="brand-casio" style="letter-spacing: 3px;">ADVANCED</span>
+          <div class="model-line" style="justify-content: center;">
+            <span class="model-name" style="color: var(--color-gold);">SCIENTIFIC</span>
+            <span class="classwiz-logo">CLASSWIZ</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Simulated High-Resolution LCD Screen Casing -->
+      <div class="screen-casing">
+        <div class="screen-glass">
+          <div class="lcd-screen" id="lcd-screen">
+            <!-- Top Status Row Indicator Icons -->
+            <div class="status-row">
+              <span id="indicator-shift" class="indicator">SHIFT</span>
+              <span id="indicator-alpha" class="indicator">ALPHA</span>
+              <span id="indicator-angle" class="indicator active">D</span>
+              <span id="indicator-fix" class="indicator">FIX</span>
+              <span id="indicator-sci" class="indicator">SCI</span>
+              <span id="indicator-math" class="indicator active">M</span>
+              <span id="indicator-updown" class="indicator">▲▼</span>
+              <span id="indicator-disp" class="indicator">Disp</span>
+            </div>
+            
+            <!-- Dynamic Content Area -->
+            <div class="screen-content">
+              <!-- Mode 1: Normal Calculator Screens -->
+              <div id="screen-normal" class="screen-view active">
+                <div class="math-input-wrapper">
+                  <div class="math-input" id="math-input"></div>
+                </div>
+                <div class="math-output" id="math-output">0</div>
+              </div>
+              
+              <!-- Grid-Based Mode Selection Menu (ClassWiz Interactive Menu) -->
+              <div id="screen-menu" class="screen-view">
+                <div class="menu-header">MENU / SETUP</div>
+                <div class="menu-grid">
+                  <div class="menu-item active" data-mode="calculate" data-num="1">
+                    <div class="menu-icon">🧮</div>
+                    <div class="menu-title">1:Calculate</div>
+                  </div>
+                  <div class="menu-item" data-mode="complex" data-num="2">
+                    <div class="menu-icon">i</div>
+                    <div class="menu-title">2:Complex</div>
+                  </div>
+                  <div class="menu-item" data-mode="basen" data-num="3">
+                    <div class="menu-icon">10</div>
+                    <div class="menu-title">3:Base-N</div>
+                  </div>
+                  <div class="menu-item" data-mode="matrix" data-num="4">
+                    <div class="menu-icon">⚃</div>
+                    <div class="menu-title">4:Matrix</div>
+                  </div>
+                  <div class="menu-item" data-mode="equation" data-num="5">
+                    <div class="menu-icon">x=y</div>
+                    <div class="menu-title">5:Equation</div>
+                  </div>
+                  <div class="menu-item" data-mode="table" data-num="6">
+                    <div class="menu-icon">⚄</div>
+                    <div class="menu-title">6:Table</div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Matrix Definition Screen -->
+              <div id="screen-matrix" class="screen-view">
+                <div class="screen-subheader" id="matrix-header">Matrix Definition</div>
+                <div class="matrix-ui-container" id="matrix-ui">
+                  <!-- Generated via matrix.js -->
+                </div>
+              </div>
+              
+              <!-- Equation Solver Screen -->
+              <div id="screen-equation" class="screen-view">
+                <div class="screen-subheader" id="equation-header">Select Type</div>
+                <div class="equation-options" id="equation-ui">
+                  <!-- Generated via equation.js -->
+                </div>
+              </div>
+              
+              <!-- Scrollable Table Values Screen -->
+              <div id="screen-table" class="screen-view">
+                <div class="table-results-container" id="table-results">
+                  <!-- Scrollable table coordinates -->
+                </div>
+              </div>
+
+              <!-- List / Scientific Constants overlay -->
+              <div id="screen-overlay-list" class="screen-view">
+                <div class="overlay-header" id="overlay-list-header">Constants</div>
+                <div class="overlay-scrollable-list" id="overlay-list-items"></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Keypad Panel -->
+      <div class="keypad">
+        
+        <!-- Row 1: SHIFT / ALPHA / D-PAD / OPTION / MENU / ON -->
+        <div class="key-row row-top">
+          <button class="key btn-function btn-shift" data-key="SHIFT" id="key-shift">
+            <span class="shift-label">SOLVE</span>
+            <span class="btn-text">SHIFT</span>
+          </button>
+          
+          <button class="key btn-function btn-alpha" data-key="ALPHA" id="key-alpha">
+            <span class="alpha-label">COLOR</span>
+            <span class="btn-text">ALPHA</span>
+          </button>
+          
+          <!-- Outer D-Pad Casing -->
+          <div class="dpad-container">
+            <button class="dpad-btn dpad-up" data-key="UP" aria-label="Up">▲</button>
+            <button class="dpad-btn dpad-left" data-key="LEFT" aria-label="Left">◀</button>
+            <button class="dpad-btn dpad-right" data-key="RIGHT" aria-label="Right">▶</button>
+            <button class="dpad-btn dpad-down" data-key="DOWN" aria-label="Down">▼</button>
+            <div class="dpad-center">REPLAY</div>
+          </div>
+          
+          <button class="key btn-utility" data-key="OPTN" id="key-optn">
+            <span class="shift-label font-gold"></span>
+            <span class="btn-text">OPTN</span>
+          </button>
+          
+          <button class="key btn-utility" data-key="MENU" id="key-menu">
+            <span class="shift-label font-gold">SETUP</span>
+            <span class="btn-text">MENU</span>
+          </button>
+          
+          <button class="key btn-utility btn-on" data-key="ON" id="key-on">
+            <span class="btn-text">ON</span>
+          </button>
+        </div>
+        
+        <!-- Row 2: CALC / INTEGRAL / x^-1 / DEC_OCT_HEX_BIN shortcuts -->
+        <div class="key-row">
+          <button class="key btn-scientific" data-key="CALC">
+            <span class="shift-label font-gold">SOLVE</span>
+            <span class="btn-text">CALC</span>
+          </button>
+          <button class="key btn-scientific" data-key="INTEGRAL">
+            <span class="shift-label font-gold">∫</span>
+            <span class="btn-text">x̂</span>
+          </button>
+          <button class="key btn-scientific" data-key="INVERSE">
+            <span class="shift-label font-gold">x!</span>
+            <span class="btn-text">x⁻¹</span>
+          </button>
+          <button class="key btn-scientific" data-key="FRACTION">
+            <span class="shift-label font-gold">a b/c</span>
+            <span class="btn-text">𝒳/𝒴</span>
+          </button>
+          <button class="key btn-scientific" data-key="SQRT">
+            <span class="shift-label font-gold">∛</span>
+            <span class="btn-text">√</span>
+          </button>
+          <button class="key btn-scientific" data-key="SQUARE">
+            <span class="shift-label font-gold">x³</span>
+            <span class="btn-text">x²</span>
+          </button>
+        </div>
+        
+        <!-- Row 3: x^y / log_b / ln / log / (-) / °'"" -->
+        <div class="key-row">
+          <button class="key btn-scientific" data-key="POWER">
+            <span class="shift-label font-gold"><sup>x</sup>√</span>
+            <span class="btn-text">x<sup>■</sup></span>
+          </button>
+          <button class="key btn-scientific" data-key="LOGB">
+            <span class="shift-label font-gold">dec</span>
+            <span class="btn-text">log<sub>■</sub>■</span>
+          </button>
+          <button class="key btn-scientific" data-key="LN">
+            <span class="shift-label font-gold">e<sup>■</sup></span>
+            <span class="btn-text">ln</span>
+          </button>
+          <button class="key btn-scientific" data-key="LOG">
+            <span class="shift-label font-gold">10<sup>■</sup></span>
+            <span class="btn-text">log</span>
+          </button>
+          <button class="key btn-scientific" data-key="NEG">
+            <span class="shift-label font-gold">e</span>
+            <span class="btn-text">(-)</span>
+          </button>
+          <button class="key btn-scientific" data-key="DMS">
+            <span class="shift-label font-gold">←</span>
+            <span class="btn-text">°' "</span>
+          </button>
+        </div>
+        
+        <!-- Row 4: hyp (x) / sin / cos / tan / STO / ENG -->
+        <div class="key-row">
+          <button class="key btn-scientific" data-key="VARIABLE_X">
+            <span class="shift-label font-gold">𝓍ℯ</span>
+            <span class="btn-text">x</span>
+          </button>
+          <button class="key btn-scientific" data-key="SIN">
+            <span class="shift-label font-gold">sin⁻¹</span>
+            <span class="btn-text">sin</span>
+          </button>
+          <button class="key btn-scientific" data-key="COS">
+            <span class="shift-label font-gold">cos⁻¹</span>
+            <span class="btn-text">cos</span>
+          </button>
+          <button class="key btn-scientific" data-key="TAN">
+            <span class="shift-label font-gold">tan⁻¹</span>
+            <span class="btn-text">tan</span>
+          </button>
+          <button class="key btn-scientific" data-key="STO">
+            <span class="shift-label font-gold">RECALL</span>
+            <span class="btn-text">STO</span>
+          </button>
+          <button class="key btn-scientific" data-key="ENG">
+            <span class="shift-label font-gold">←</span>
+            <span class="btn-text">ENG</span>
+          </button>
+        </div>
+        
+        <!-- Row 5: ( / ) / S<=>D / M+ / CONST / CONV -->
+        <div class="key-row">
+          <button class="key btn-scientific" data-key="LPAREN">
+            <span class="shift-label font-gold">%</span>
+            <span class="alpha-label font-pink">A</span>
+            <span class="btn-text">(</span>
+          </button>
+          <button class="key btn-scientific" data-key="RPAREN">
+            <span class="shift-label font-gold">,</span>
+            <span class="alpha-label font-pink">B</span>
+            <span class="btn-text">)</span>
+          </button>
+          <button class="key btn-scientific" data-key="SD">
+            <span class="shift-label font-gold">≈</span>
+            <span class="alpha-label font-pink">C</span>
+            <span class="btn-text">S⇔D</span>
+          </button>
+          <button class="key btn-scientific" data-key="M_PLUS">
+            <span class="shift-label font-gold">M-</span>
+            <span class="alpha-label font-pink">M</span>
+            <span class="btn-text">M+</span>
+          </button>
+          <button class="key btn-scientific" data-key="CONST">
+            <span class="shift-label font-gold">CONST</span>
+            <span class="alpha-label font-pink">D</span>
+            <span class="btn-text">const</span>
+          </button>
+          <button class="key btn-scientific" data-key="CONV">
+            <span class="shift-label font-gold">CONV</span>
+            <span class="alpha-label font-pink">E</span>
+            <span class="btn-text">conv</span>
+          </button>
+        </div>
+        
+        <!-- Row 6-9: Numeric Keypad (7 8 9 DEL AC / 4 5 6 * / 1 2 3 + - / 0 . x10^x Ans = ) -->
+        <div class="num-keypad">
+          
+          <div class="key-row">
+            <button class="key btn-num" data-key="7">
+              <span class="alpha-label font-pink">F</span>
+              <span class="btn-text">7</span>
+            </button>
+            <button class="key btn-num" data-key="8">
+              <span class="btn-text">8</span>
+            </button>
+            <button class="key btn-num" data-key="9">
+              <span class="btn-text">9</span>
+            </button>
+            <button class="key btn-action btn-del" data-key="DEL">
+              <span class="btn-text">DEL</span>
+            </button>
+            <button class="key btn-action btn-ac" data-key="AC">
+              <span class="shift-label font-gold">OFF</span>
+              <span class="btn-text">AC</span>
+            </button>
+          </div>
+          
+          <div class="key-row">
+            <button class="key btn-num" data-key="4">
+              <span class="btn-text">4</span>
+            </button>
+            <button class="key btn-num" data-key="5">
+              <span class="btn-text">5</span>
+            </button>
+            <button class="key btn-num" data-key="6">
+              <span class="btn-text">6</span>
+            </button>
+            <button class="key btn-operator" data-key="MUL">
+              <span class="shift-label font-gold">{</span>
+              <span class="btn-text">×</span>
+            </button>
+            <button class="key btn-operator" data-key="DIV">
+              <span class="shift-label font-gold">}</span>
+              <span class="btn-text">÷</span>
+            </button>
+          </div>
+          
+          <div class="key-row">
+            <button class="key btn-num" data-key="1">
+              <span class="btn-text">1</span>
+            </button>
+            <button class="key btn-num" data-key="2">
+              <span class="btn-text">2</span>
+            </button>
+            <button class="key btn-num" data-key="3">
+              <span class="btn-text">3</span>
+            </button>
+            <button class="key btn-operator" data-key="ADD">
+              <span class="shift-label font-gold">[</span>
+              <span class="btn-text">+</span>
+            </button>
+            <button class="key btn-operator" data-key="SUB">
+              <span class="shift-label font-gold">]</span>
+              <span class="btn-text">−</span>
+            </button>
+          </div>
+          
+          <div class="key-row">
+            <button class="key btn-num" data-key="0">
+              <span class="btn-text">0</span>
+            </button>
+            <button class="key btn-num" data-key="DECIMAL">
+              <span class="shift-label font-gold">i</span>
+              <span class="btn-text">•</span>
+            </button>
+            <button class="key btn-scientific" data-key="EXP">
+              <span class="shift-label font-gold">π</span>
+              <span class="alpha-label font-pink">e</span>
+              <span class="btn-text">×10<sup>x</sup></span>
+            </button>
+            <button class="key btn-scientific" data-key="ANS">
+              <span class="shift-label font-gold">DRG▶</span>
+              <span class="btn-text">Ans</span>
+            </button>
+            <button class="key btn-operator btn-equal" data-key="EQUAL">
+              <span class="shift-label font-gold">≈</span>
+              <span class="btn-text">=</span>
+            </button>
+          </div>
+          
+        </div>
+      </div>
+      
+    </div>
+    
+    <!-- Information Panel showing keyboard mappings and instructions -->
+    <div class="info-panel">
+      <h2>CLASSWIZ Interactive Replica</h2>
+      <p>Use your mouse to click the buttons, or use the physical keyboard shortcuts listed below:</p>
+      
+      <div class="shortcuts-grid">
+        <div class="shortcut-item"><strong>0-9, .</strong> <span>Numbers</span></div>
+        <div class="shortcut-item"><strong>+, -, *, /</strong> <span>Standard Operators</span></div>
+        <div class="shortcut-item"><strong>Enter, =</strong> <span>Equals (Calculate)</span></div>
+        <div class="shortcut-item"><strong>Backspace, Delete</strong> <span>DEL (Delete)</span></div>
+        <div class="shortcut-item"><strong>Escape, 'c'</strong> <span>AC (All Clear)</span></div>
+        <div class="shortcut-item"><strong>Arrow Keys</strong> <span>D-Pad Directional Keys</span></div>
+        <div class="shortcut-item"><strong>s, o, t</strong> <span>Sin, Cos, Tan</span></div>
+        <div class="shortcut-item"><strong>q, ^, f</strong> <span>Square Root, Power, Fraction</span></div>
+        <div class="shortcut-item"><strong>m</strong> <span>MENU / Mode Setup</span></div>
+        <div class="shortcut-item"><strong>Shift / Alt</strong> <span>SHIFT / ALPHA key triggers</span></div>
+      </div>
+      
+      <div class="info-footer">
+        Developed in pair-programming using high-fidelity modern CSS layouts and modular vanilla JS.
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- Entry Script Loading (using Native ES Modules) -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
